@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pms.controller.ProductController"
+      nodeOrientation="RIGHT_TO_LEFT" spacing="16" styleClass="page-root">
+    <HBox alignment="CENTER_RIGHT" styleClass="page-heading">
+        <VBox spacing="4">
+            <Label text="المنتجات" styleClass="page-title"/>
+            <Label text="ابحث، رتّب، وحدّث تفاصيل الأصناف." styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="إضافة منتج" onAction="#addProduct" styleClass="primary-button">
+            <graphic><FontIcon iconLiteral="fas-plus" styleClass="button-icon"/></graphic>
+        </Button>
+    </HBox>
+    <HBox spacing="9" alignment="CENTER_RIGHT" styleClass="filter-bar">
+        <TextField fx:id="txtSearch" promptText="ابحث بالاسم أو SKU أو امسح الباركود"
+                   onKeyReleased="#refresh" styleClass="search-field" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="cmbCategory" promptText="كل التصنيفات" onAction="#refresh"
+                  prefWidth="170" styleClass="filter-combo"/>
+        <ComboBox fx:id="cmbSort" promptText="ترتيب حسب" onAction="#refresh"
+                  prefWidth="135" styleClass="filter-combo"/>
+    </HBox>
+    <HBox spacing="7" alignment="CENTER_RIGHT" styleClass="inventory-note">
+        <FontIcon iconLiteral="fas-info-circle" styleClass="note-icon"/>
+        <Label text="الكمية المنخفضة (5 أو أقل) تظهر بلمسة كهرمانية." styleClass="hint-label"/>
+    </HBox>
+    <TableView fx:id="tblProducts" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <placeholder>
+            <VBox alignment="CENTER" spacing="10" styleClass="empty-state">
+                <FontIcon iconLiteral="fas-box-open" styleClass="empty-state-icon"/>
+                <Label text="لا توجد منتجات" styleClass="empty-state-title"/>
+                <Label text="أضف أول منتج أو غيّر خيارات البحث." styleClass="empty-state-copy"/>
+            </VBox>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="colImage" text="صورة" prefWidth="58" sortable="false"/>
+            <TableColumn fx:id="colName" text="المنتج" prefWidth="190"/>
+            <TableColumn fx:id="colSku" text="SKU" prefWidth="115"/>
+            <TableColumn fx:id="colCategory" text="التصنيف" prefWidth="135"/>
+            <TableColumn fx:id="colPrice" text="السعر" prefWidth="100"/>
+            <TableColumn fx:id="colQuantity" text="الكمية" prefWidth="85"/>
+            <TableColumn fx:id="colDate" text="تاريخ الإضافة" prefWidth="125"/>
+            <TableColumn fx:id="colActions" text="إجراءات" prefWidth="145" sortable="false"/>
+        </columns>
+    </TableView>
+</VBox>

@@ -1,0 +1,38 @@
+classDiagram
+    class Main
+    class Launcher
+    class SceneManager
+    class LoginController
+    class RegisterController
+    class MainWindowController
+    class DashboardController
+    class ProductController
+    class CategoryController
+    class ReportController
+    class AuthService
+    class ReportService
+    class UserDAO
+    class ProductDAO
+    class CategoryDAO
+    class User
+    class Product
+    class Category
+    class DBConnection
+    Launcher --> Main
+    Main --> DBConnection
+    Main --> SceneManager
+    LoginController --> AuthService
+    RegisterController --> AuthService
+    MainWindowController --> DashboardController
+    ProductController --> ProductDAO
+    ProductController --> CategoryDAO
+    CategoryController --> CategoryDAO
+    DashboardController --> ProductDAO
+    ReportController --> ReportService
+    AuthService --> UserDAO
+    ProductDAO --> Product
+    ProductDAO --> Category
+    UserDAO --> User
+    UserDAO --> DBConnection
+    CategoryDAO --> DBConnection
+    ProductDAO --> DBConnection

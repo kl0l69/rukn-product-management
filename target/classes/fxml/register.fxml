@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.pms.controller.RegisterController"
+           nodeOrientation="RIGHT_TO_LEFT" styleClass="auth-screen">
+    <HBox maxWidth="1120" minHeight="560" maxHeight="690" styleClass="auth-layout">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="auth-scroll"
+                    HBox.hgrow="ALWAYS">
+            <content>
+                <VBox spacing="13" styleClass="register-form-panel">
+                    <padding><Insets top="28" right="58" bottom="28" left="58"/></padding>
+                    <StackPane styleClass="login-mark">
+                        <FontIcon iconLiteral="fas-user-plus" styleClass="login-mark-icon"/>
+                    </StackPane>
+                    <VBox spacing="4">
+                        <Label text="حساب جديد" styleClass="login-title"/>
+                        <Label text="أنشئ حسابك وابدأ تنظيم مخزونك." styleClass="auth-subtitle"/>
+                    </VBox>
+                    <VBox spacing="6"><Label text="الاسم الكامل" styleClass="field-label"/><TextField fx:id="txtFullName" promptText="الاسم كما تحب أن يظهر" styleClass="auth-field"/></VBox>
+                    <VBox spacing="6"><Label text="اسم المستخدم" styleClass="field-label"/><TextField fx:id="txtUsername" promptText="اسم فريد لتسجيل الدخول" styleClass="auth-field"/></VBox>
+                    <VBox spacing="6"><Label text="البريد الإلكتروني" styleClass="field-label"/><TextField fx:id="txtEmail" promptText="name@example.com" styleClass="auth-field"/></VBox>
+                    <VBox spacing="6"><Label text="كلمة المرور" styleClass="field-label"/><PasswordField fx:id="txtPassword" promptText="8 أحرف على الأقل" styleClass="auth-field"/></VBox>
+                    <VBox spacing="6"><Label text="تأكيد كلمة المرور" styleClass="field-label"/><PasswordField fx:id="txtConfirm" promptText="أعد كتابة كلمة المرور" onAction="#register" styleClass="auth-field"/></VBox>
+                    <Label fx:id="lblError" wrapText="true" visible="false" managed="false" styleClass="error-label"/>
+                    <Button text="إنشاء الحساب" onAction="#register" defaultButton="true"
+                            maxWidth="Infinity" styleClass="primary-button auth-submit"/>
+                    <HBox alignment="CENTER" spacing="5" styleClass="auth-link-row">
+                        <Label text="لديك حساب؟" styleClass="muted-label"/>
+                        <Hyperlink text="تسجيل الدخول" onAction="#backToLogin"/>
+                    </HBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+        <StackPane minWidth="350" prefWidth="390" styleClass="auth-brand-panel">
+            <Circle radius="170" styleClass="auth-orb" StackPane.alignment="TOP_LEFT"/>
+            <Circle radius="72" styleClass="auth-orb-small" StackPane.alignment="BOTTOM_RIGHT"/>
+            <VBox spacing="18" alignment="CENTER_RIGHT" styleClass="brand-copy">
+                <StackPane styleClass="brand-logo">
+                    <FontIcon iconLiteral="fas-cubes" styleClass="brand-logo-icon"/>
+                </StackPane>
+                <Label text="بداية مرتبة،&#10;ومخزون أوضح." styleClass="brand-title" wrapText="true"/>
+                <Label text="أنشئ حسابًا محليًا لتخصيص مساحة العمل. تُحمى كلمة المرور بتجزئة مع Salt."
+                       wrapText="true" styleClass="brand-description"/>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label text="Product Management System" styleClass="brand-caption"/>
+            </VBox>
+        </StackPane>
+    </HBox>
+</StackPane>

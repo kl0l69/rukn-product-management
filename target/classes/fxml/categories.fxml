@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pms.controller.CategoryController"
+      nodeOrientation="RIGHT_TO_LEFT" spacing="16" styleClass="page-root">
+    <HBox alignment="CENTER_RIGHT" styleClass="page-heading">
+        <VBox spacing="4">
+            <Label text="التصنيفات" styleClass="page-title"/>
+            <Label text="اجمع المنتجات في مجموعات يسهل متابعتها." styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="إضافة تصنيف" onAction="#addCategory" styleClass="primary-button">
+            <graphic><FontIcon iconLiteral="fas-plus" styleClass="button-icon"/></graphic>
+        </Button>
+    </HBox>
+    <TableView fx:id="tblCategories" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <placeholder>
+            <VBox alignment="CENTER" spacing="10" styleClass="empty-state">
+                <FontIcon iconLiteral="fas-tags" styleClass="empty-state-icon"/>
+                <Label text="لا توجد تصنيفات" styleClass="empty-state-title"/>
+                <Label text="أضف تصنيفًا لتنظيم المنتجات." styleClass="empty-state-copy"/>
+            </VBox>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="colName" text="اسم التصنيف" prefWidth="260"/>
+            <TableColumn fx:id="colDescription" text="الوصف" prefWidth="500"/>
+            <TableColumn fx:id="colActions" text="إجراءات" prefWidth="110" sortable="false"/>
+        </columns>
+    </TableView>
+</VBox>

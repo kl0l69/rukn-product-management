@@ -1,0 +1,22 @@
+flowchart LR
+    User([مستخدم النظام])
+    Admin([مدير النظام])
+    Login((تسجيل الدخول))
+    Register((إنشاء حساب))
+    Dashboard((عرض لوحة المعلومات))
+    Products((إدارة المنتجات))
+    Search((بحث وفلترة وفرز))
+    Categories((إدارة التصنيفات))
+    Reports((تصدير CSV أو PDF))
+    About((عرض عن المشروع))
+    Logout((تسجيل الخروج))
+    User --> Login
+    User --> Register
+    User --> Dashboard
+    User --> Products
+    User --> Search
+    User --> Categories
+    User --> Reports
+    User --> About
+    User --> Logout
+    Admin --> Login

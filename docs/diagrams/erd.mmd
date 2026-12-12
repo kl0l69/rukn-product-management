@@ -1,0 +1,26 @@
+erDiagram
+    CATEGORIES ||--o{ PRODUCTS : classifies
+    CATEGORIES {
+        INTEGER id PK
+        TEXT name UK
+        TEXT description
+    }
+    PRODUCTS {
+        INTEGER id PK
+        TEXT name
+        TEXT sku UK
+        INTEGER category_id FK "nullable; ON DELETE SET NULL"
+        REAL price
+        INTEGER quantity
+        TEXT description
+        TEXT added_date
+    }
+    USERS {
+        INTEGER id PK
+        TEXT full_name
+        TEXT username UK
+        TEXT email UK
+        TEXT password_hash
+        TEXT role
+        TEXT created_at
+    }
