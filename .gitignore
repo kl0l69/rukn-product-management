@@ -1,0 +1,7 @@
+# Maven build output
+target/
+# Local app data
+dist/
+*.db
+*.db-shm
+*.db-wal
