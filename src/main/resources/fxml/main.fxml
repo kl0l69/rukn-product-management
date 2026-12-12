@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.pms.controller.MainWindowController"
+            nodeOrientation="RIGHT_TO_LEFT" styleClass="app-shell">
+    <left>
+        <VBox minWidth="230" prefWidth="230" maxWidth="230" spacing="10" styleClass="sidebar">
+            <padding><Insets top="24" right="17" bottom="18" left="17"/></padding>
+            <HBox spacing="11" alignment="CENTER_RIGHT" styleClass="sidebar-brand">
+                <StackPane styleClass="sidebar-logo"><FontIcon iconLiteral="fas-cubes" styleClass="sidebar-logo-icon"/></StackPane>
+                <VBox spacing="1">
+                    <Label text="رُكن" styleClass="sidebar-title"/>
+                    <Label text="إدارة المنتجات" styleClass="sidebar-caption"/>
+                </VBox>
+            </HBox>
+            <Separator styleClass="sidebar-separator"/>
+            <ToggleButton fx:id="toggleDarkMode" text="الوضع الداكن"
+                          maxWidth="Infinity" onAction="#toggleDarkMode"
+                          styleClass="sidebar-button theme-toggle"/>
+            <Label text="مساحة العمل" styleClass="sidebar-section-label"/>
+            <Button fx:id="navDashboard" text="لوحة المعلومات" onAction="#showDashboard"
+                    maxWidth="Infinity" styleClass="sidebar-button">
+                <graphic><FontIcon iconLiteral="fas-chart-pie" styleClass="sidebar-icon"/></graphic>
+            </Button>
+            <Button fx:id="navProducts" text="المنتجات" onAction="#showProducts"
+                    maxWidth="Infinity" styleClass="sidebar-button">
+                <graphic><FontIcon iconLiteral="fas-boxes" styleClass="sidebar-icon"/></graphic>
+            </Button>
+            <Button fx:id="navCategories" text="التصنيفات" onAction="#showCategories"
+                    maxWidth="Infinity" styleClass="sidebar-button">
+                <graphic><FontIcon iconLiteral="fas-tags" styleClass="sidebar-icon"/></graphic>
+            </Button>
+            <Button fx:id="navSuppliers" text="الموردون" onAction="#showSuppliers"
+                    maxWidth="Infinity" styleClass="sidebar-button">
+                <graphic><FontIcon iconLiteral="fas-truck" styleClass="sidebar-icon"/></graphic>
+            </Button>
+            <Button fx:id="navReports" text="التقارير" onAction="#showReports"
+                    maxWidth="Infinity" styleClass="sidebar-button">
+                <graphic><FontIcon iconLiteral="fas-file-export" styleClass="sidebar-icon"/></graphic>
+            </Button>
+            <Button fx:id="navAbout" text="عن المشروع" onAction="#showAbout"
+                    maxWidth="Infinity" styleClass="sidebar-button">
+                <graphic><FontIcon iconLiteral="fas-info-circle" styleClass="sidebar-icon"/></graphic>
+            </Button>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox spacing="8" styleClass="profile-card">
+                <HBox spacing="9" alignment="CENTER_RIGHT">
+                    <StackPane styleClass="profile-avatar"><FontIcon iconLiteral="fas-user" styleClass="profile-icon"/></StackPane>
+                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                        <Label fx:id="lblCurrentUser" text="المستخدم" styleClass="profile-name"/>
+                        <Label fx:id="lblCurrentRole" text="مستخدم" styleClass="profile-role"/>
+                    </VBox>
+                </HBox>
+                <Button text="تسجيل الخروج" onAction="#logout" maxWidth="Infinity"
+                        styleClass="logout-button">
+                    <graphic><FontIcon iconLiteral="fas-sign-out-alt" styleClass="logout-icon"/></graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentPane" styleClass="content-pane">
+            <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+        </StackPane>
+    </center>
+</BorderPane>

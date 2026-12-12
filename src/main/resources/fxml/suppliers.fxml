@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pms.controller.SupplierController"
+      nodeOrientation="RIGHT_TO_LEFT" spacing="16" styleClass="page-root">
+    <HBox alignment="CENTER_RIGHT" styleClass="page-heading">
+        <VBox spacing="4">
+            <Label text="الموردون" styleClass="page-title"/>
+            <Label text="إدارة جهات توريد المنتجات وبيانات التواصل." styleClass="page-subtitle"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="إضافة مورد" onAction="#addSupplier" styleClass="primary-button">
+            <graphic><FontIcon iconLiteral="fas-plus" styleClass="button-icon"/></graphic>
+        </Button>
+    </HBox>
+    <TextField fx:id="txtSearch" promptText="ابحث باسم المورد أو الهاتف"
+               onKeyReleased="#refresh" styleClass="search-field"/>
+    <TableView fx:id="tblSuppliers" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <placeholder><Label text="لا توجد بيانات موردين" styleClass="empty-state-title"/></placeholder>
+        <columns>
+            <TableColumn fx:id="colName" text="اسم المورد"/>
+            <TableColumn fx:id="colContact" text="جهة التواصل"/>
+            <TableColumn fx:id="colPhone" text="الهاتف"/>
+            <TableColumn fx:id="colEmail" text="البريد الإلكتروني"/>
+            <TableColumn fx:id="colActions" text="إجراءات" sortable="false"/>
+        </columns>
+    </TableView>
+</VBox>

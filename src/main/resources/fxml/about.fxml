@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pms.controller.AboutController"
+      nodeOrientation="RIGHT_TO_LEFT" spacing="15" styleClass="page-root">
+    <VBox spacing="4">
+        <Label text="عن المشروع" styleClass="page-title"/>
+        <Label text="الفريق والفكرة وراء مساحة إدارة المنتجات." styleClass="page-subtitle"/>
+    </VBox>
+    <ScrollPane fx:id="aboutScroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                styleClass="about-scroll">
+        <content>
+            <VBox fx:id="aboutContent" spacing="18" styleClass="about-content">
+                <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="university-banner">
+                    <StackPane styleClass="banner-icon-wrap">
+                        <FontIcon iconLiteral="fas-graduation-cap" styleClass="banner-icon"/>
+                    </StackPane>
+                    <VBox spacing="3">
+                        <Label text="جامعة برج العرب التكنولوجية" styleClass="banner-title"/>
+                        <Label text="قسم تكنولوجيا المعلومات" styleClass="banner-subtitle"/>
+                    </VBox>
+                </HBox>
+                <VBox spacing="13" styleClass="section-card">
+                    <HBox alignment="CENTER_RIGHT" spacing="9">
+                        <FontIcon iconLiteral="fas-users" styleClass="section-icon"/>
+                        <Label text="فريق العمل" styleClass="section-title"/>
+                    </HBox>
+                    <FlowPane hgap="12" vgap="12" alignment="TOP_RIGHT" styleClass="team-flow">
+                        <VBox spacing="7" styleClass="team-card"><StackPane styleClass="team-avatar"><FontIcon iconLiteral="fas-user" styleClass="team-avatar-icon"/></StackPane><Label text="ضياء عبيد محمد عبيد كساب" styleClass="team-name" wrapText="true"/><Label text="الرقم الجامعي: 2420640" styleClass="team-number"/></VBox>
+                        <VBox spacing="7" styleClass="team-card"><StackPane styleClass="team-avatar"><FontIcon iconLiteral="fas-user" styleClass="team-avatar-icon"/></StackPane><Label text="شيماء راضى حمد" styleClass="team-name" wrapText="true"/><Label text="الرقم الجامعي: 2420620" styleClass="team-number"/></VBox>
+                        <VBox spacing="7" styleClass="team-card"><StackPane styleClass="team-avatar"><FontIcon iconLiteral="fas-user" styleClass="team-avatar-icon"/></StackPane><Label text="فاطمه أشرف عبد الفتاح" styleClass="team-name" wrapText="true"/><Label text="الرقم الجامعي: 2420881" styleClass="team-number"/></VBox>
+                        <VBox spacing="7" styleClass="team-card"><StackPane styleClass="team-avatar"><FontIcon iconLiteral="fas-user" styleClass="team-avatar-icon"/></StackPane><Label text="فاطمه حسن احمد" styleClass="team-name" wrapText="true"/><Label text="الرقم الجامعي: 2420882" styleClass="team-number"/></VBox>
+                        <VBox spacing="7" styleClass="team-card"><StackPane styleClass="team-avatar"><FontIcon iconLiteral="fas-user" styleClass="team-avatar-icon"/></StackPane><Label text="فرح ابراهيم عبد الحميد" styleClass="team-name" wrapText="true"/><Label text="الرقم الجامعي: 2420899" styleClass="team-number"/></VBox>
+                        <VBox spacing="7" styleClass="team-card"><StackPane styleClass="team-avatar"><FontIcon iconLiteral="fas-user" styleClass="team-avatar-icon"/></StackPane><Label text="عمر رضا عبد الحميد" styleClass="team-name" wrapText="true"/><Label text="الرقم الجامعي: 2420826" styleClass="team-number"/></VBox>
+                    </FlowPane>
+                </VBox>
+                <VBox spacing="12" styleClass="section-card">
+                    <Label text="حكاية المشروع" styleClass="section-title"/>
+                    <VBox spacing="10" styleClass="topic-grid">
+                        <VBox spacing="6" styleClass="topic-card"><Label text="الفكرة والمشكلة" styleClass="topic-title"/><Label text="يوفر النظام تطبيقًا مكتبيًا عربيًا لتجميع بيانات المنتجات والتصنيفات والمخزون في مكان واحد، ويحد من أخطاء التسجيل اليدوي ويجعل الوصول للمعلومة أسرع." wrapText="true" styleClass="topic-copy"/></VBox>
+                        <VBox spacing="6" styleClass="topic-card"><Label text="الأهداف" styleClass="topic-title"/><Label text="تنظيم المنتجات، البحث السريع بالاسم أو SKU، متابعة الكميات، إظهار مؤشرات واضحة للمخزون، وإنتاج تقارير يمكن حفظها ومشاركتها." wrapText="true" styleClass="topic-copy"/></VBox>
+                        <VBox spacing="6" styleClass="topic-card"><Label text="التقنيات ولماذا اختيرت" styleClass="topic-title"/><Label text="Java 17 للمنطق، JavaFX وFXML وCSS لواجهة مرنة، Maven لإدارة البناء، SQLite لتخزين محلي بلا خادم، وJDBC للتعامل مع قاعدة البيانات. تناسب هذه الأدوات تطبيق سطح مكتب خفيفًا وسهل الإعداد." wrapText="true" styleClass="topic-copy"/></VBox>
+                        <VBox spacing="6" styleClass="topic-card"><Label text="المعمارية MVC وDAO" styleClass="topic-title"/><Label text="النموذج يمثل البيانات، وFXML/CSS يعرضان الشاشة، والمتحكم يستجيب للأحداث. DAO يحصر SQL وPreparedStatement، والخدمات تجمع قواعد الحساب والتقارير بعيدًا عن الواجهة." wrapText="true" styleClass="topic-copy"/></VBox>
+                        <VBox spacing="6" styleClass="topic-card"><Label text="قاعدة البيانات والعلاقات" styleClass="topic-title"/><Label text="تتكون من users للحسابات، categories للتصنيفات، وproducts للمنتجات. التصنيف الواحد قد يضم عدة منتجات، وحذف التصنيف يفصل المنتجات عنه دون حذفها. كلمة المرور تحفظ مجزأة مع Salt." wrapText="true" styleClass="topic-copy"/></VBox>
+                        <VBox spacing="6" styleClass="topic-card"><Label text="الشاشات" styleClass="topic-title"/><Label text="تسجيل الدخول وإنشاء الحساب؛ لوحة معلومات ومخطط فئات؛ إدارة المنتجات والتصنيفات؛ تقارير CSV وPDF؛ وصفحة عن المشروع والفريق. الشريط الجانبي ينقل بين الصفحات داخل النافذة نفسها." wrapText="true" styleClass="topic-copy"/></VBox>
+                        <VBox spacing="6" styleClass="topic-card"><Label text="المميزات" styleClass="topic-title"/><Label text="واجهة عربية RTL، حفظ دائم محلي، تحقق من الحقول، منع تكرار SKU، بحث وفرز، تمييز الكمية المنخفضة، إحصاءات، وتصدير التقارير." wrapText="true" styleClass="topic-copy"/></VBox>
+                        <VBox spacing="6" styleClass="topic-card"><Label text="التحديات والحلول" styleClass="topic-title"/><Label text="تجنبنا إعداد الخادم باختيار SQLite، واستخدمنا PreparedStatement لتفادي حقن SQL، وSalt مع SHA-256 لتخزين كلمات المرور، ومسارًا منفصلًا للبيانات حتى تبقى عند تحديث التطبيق." wrapText="true" styleClass="topic-copy"/></VBox>
+                        <VBox spacing="6" styleClass="topic-card"><Label text="التطوير المستقبلي" styleClass="topic-title"/><Label text="إضافة سجل لحركة المخزون، صلاحيات أدق، نسخ احتياطي، استيراد CSV، دعم تعدد العملات، وخط عربي مضمّن وتقنيات تشكيل للنص في تقارير PDF." wrapText="true" styleClass="topic-copy"/></VBox>
+                    </VBox>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+</VBox>

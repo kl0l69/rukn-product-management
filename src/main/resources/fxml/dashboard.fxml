@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.pms.controller.DashboardController"
+      nodeOrientation="RIGHT_TO_LEFT" spacing="20" styleClass="page-root">
+    <HBox alignment="CENTER_RIGHT" styleClass="page-heading">
+        <VBox spacing="4">
+            <Label text="لوحة المعلومات" styleClass="page-title"/>
+            <Label text="نظرة سريعة على حركة منتجاتك ومخزونك." styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+    <HBox spacing="14" styleClass="stats-row">
+        <VBox spacing="14" HBox.hgrow="ALWAYS" styleClass="stat-card stat-card-products">
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <StackPane styleClass="stat-icon-wrap"><FontIcon iconLiteral="fas-boxes" styleClass="stat-icon"/></StackPane>
+                <Label text="إجمالي المنتجات" styleClass="stat-label"/>
+            </HBox>
+            <Label fx:id="lblProductCount" text="0" styleClass="stat-value"/>
+            <Label text="عدد الأصناف المسجلة" styleClass="stat-footnote"/>
+        </VBox>
+        <VBox spacing="14" HBox.hgrow="ALWAYS" styleClass="stat-card stat-card-value">
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <StackPane styleClass="stat-icon-wrap"><FontIcon iconLiteral="fas-coins" styleClass="stat-icon"/></StackPane>
+                <Label text="قيمة المخزون" styleClass="stat-label"/>
+            </HBox>
+            <Label fx:id="lblInventoryValue" text="0 ج.م" styleClass="stat-value"/>
+            <Label text="السعر مضروبًا في الكمية" styleClass="stat-footnote"/>
+        </VBox>
+        <VBox spacing="14" HBox.hgrow="ALWAYS" styleClass="stat-card stat-card-warning">
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <StackPane styleClass="stat-icon-wrap"><FontIcon iconLiteral="fas-exclamation-triangle" styleClass="stat-icon"/></StackPane>
+                <Label text="مخزون منخفض" styleClass="stat-label"/>
+            </HBox>
+            <Label fx:id="lblLowStock" text="0" styleClass="stat-value"/>
+            <Label text="5 وحدات أو أقل" styleClass="stat-footnote"/>
+        </VBox>
+    </HBox>
+    <VBox spacing="13" VBox.vgrow="ALWAYS" styleClass="chart-card">
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <StackPane styleClass="section-icon-wrap"><FontIcon iconLiteral="fas-chart-pie" styleClass="section-icon"/></StackPane>
+            <VBox spacing="3">
+                <Label text="خريطة التصنيفات" styleClass="section-title"/>
+                <Label text="توزيع عدد المنتجات حسب الفئة" styleClass="section-subtitle"/>
+            </VBox>
+        </HBox>
+        <PieChart fx:id="categoryChart" labelsVisible="true" legendVisible="true"
+                  VBox.vgrow="ALWAYS" styleClass="inventory-chart"/>
+    </VBox>
+    <HBox spacing="14" styleClass="dashboard-detail-row">
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="chart-card">
+            <Label text="المبيعات خلال آخر 7 أيام" styleClass="section-title"/>
+            <BarChart fx:id="salesChart" VBox.vgrow="ALWAYS" styleClass="inventory-chart">
+                <xAxis><CategoryAxis/></xAxis>
+                <yAxis><NumberAxis/></yAxis>
+            </BarChart>
+        </VBox>
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="chart-card">
+            <Label text="الأكثر مبيعًا" styleClass="section-title"/>
+            <ListView fx:id="topProductsList" VBox.vgrow="ALWAYS" styleClass="data-list"/>
+        </VBox>
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="chart-card">
+            <Label text="مخزون منخفض" styleClass="section-title"/>
+            <ListView fx:id="lowStockList" VBox.vgrow="ALWAYS" styleClass="data-list"/>
+        </VBox>
+    </HBox>
+</VBox>
